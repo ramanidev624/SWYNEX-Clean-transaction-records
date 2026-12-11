@@ -1,0 +1,15 @@
+metric,value,notes
+input_rows,525,Rows read from supplied retail-sales-raw.csv
+input_columns,8,Expected 8 fields; observed 8
+exact_duplicate_rows_removed,25,Exact full-row duplicates only; first occurrence retained
+rows_after_exact_deduplication,500,525 input rows minus exact duplicates
+duplicate_order_ids_after_exact_deduplication,0,No remaining repeated order IDs after exact duplicate removal
+invalid_dates_after_deduplication,10,Strict YYYY-MM-DD parsing; invalid values quarantined
+missing_unit_price_after_deduplication,8,Missing prices quarantined; no price imputation
+rows_with_both_invalid_date_and_missing_price,1,Counted once in quarantine total
+rows_quarantined,17,Union of invalid-date and missing-price rows
+rows_accepted_to_clean_csv,483,Rows remaining after exact deduplication and quarantine
+category_values_trimmed,8,Leading/trailing spaces removed; labels title-cased
+accepted_returned_rows,39,Returned flag = 1; sales_amount set to 0
+accepted_nonreturned_rows,444,Returned flag = 0; sales_amount = quantity × unit_price
+remaining_duplicate_order_ids_in_clean_csv,0,Expected 0

@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,483 accepted rows; 17 quarantined after removing 25 exact duplicates,483 accepted rows; 17 quarantined after removing 25 exact duplicates,PASS,Evidence: input=525; exact duplicates removed=25; accepted=483; quarantined=17.
+T02,Missing or empty input,ERROR: input is empty; no output produced,ERROR: input is empty; no output produced,PASS,Evidence: validate_input(pd.DataFrame()) returned the expected empty-input error; no output is generated.
+T03,Constraint violation,Both invalid-date and missing-price test rows are quarantined,"2 of 2 test rows quarantined; reasons: invalid_date, missing_unit_price",PASS,Evidence: two clearly labeled synthetic test rows were checked; invalid date and missing unit_price were both quarantined.
